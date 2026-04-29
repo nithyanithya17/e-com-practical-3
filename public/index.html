@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us | E-Commerce Store</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <span class="logo-icon">🛍️</span>
+          <span class="logo-text">ShopEase</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html" class="active">Contact</a></li>
+        </ul>
+        <div id="navAuth"></div>
+      </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Get In Touch</h1>
+        <p>We're here to help. Send us your query and we'll respond within 24 hours.</p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="contact-wrapper">
+        <!-- Contact Info Cards -->
+        <div class="contact-info">
+          <h2>Contact Information</h2>
+          <p class="info-subtitle">Reach us through any of these channels.</p>
+
+          <div class="info-card">
+            <div class="info-icon">📧</div>
+            <div>
+              <h4>Email</h4>
+              <p>support@shopease.com</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p>+1 (800) 123-4567</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">🕐</div>
+            <div>
+              <h4>Business Hours</h4>
+              <p>Mon – Fri: 9 AM – 6 PM</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon">📍</div>
+            <div>
+              <h4>Address</h4>
+              <p>123 Commerce Street, NY 10001</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Query Form -->
+        <div class="form-container">
+          <h2>Send Your Query</h2>
+          <p class="form-subtitle">Fill in the details below and we'll get back to you shortly.</p>
+
+          <!-- Alert Messages -->
+          <div id="alert-success" class="alert alert-success" role="alert" hidden>
+            <span class="alert-icon">✅</span>
+            <div>
+              <strong>Query Submitted!</strong>
+              <p>Thank you! A confirmation has been sent to your email. Our team will respond within 24 hours.</p>
+            </div>
+          </div>
+          <div id="alert-error" class="alert alert-error" role="alert" hidden>
+            <span class="alert-icon">❌</span>
+            <div>
+              <strong>Submission Failed</strong>
+              <p id="error-message">Something went wrong. Please try again.</p>
+            </div>
+          </div>
+
+          <form id="queryForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  placeholder="John"
+                  required
+                  autocomplete="given-name"
+                />
+                <span class="field-error" id="firstName-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  placeholder="Doe"
+                  required
+                  autocomplete="family-name"
+                />
+                <span class="field-error" id="lastName-error"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="john.doe@example.com"
+                required
+                autocomplete="email"
+              />
+              <span class="field-error" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+1 (555) 000-0000"
+                autocomplete="tel"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="orderNumber">Order Number (if applicable)</label>
+              <input
+                type="text"
+                id="orderNumber"
+                name="orderNumber"
+                placeholder="e.g. ORD-2026-00123"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject <span class="required">*</span></label>
+              <select id="subject" name="subject" required>
+                <option value="" disabled selected>Select a subject</option>
+                <option value="Order Status">Order Status</option>
+                <option value="Return & Refund">Return &amp; Refund</option>
+                <option value="Product Inquiry">Product Inquiry</option>
+                <option value="Payment Issue">Payment Issue</option>
+                <option value="Shipping &amp; Delivery">Shipping &amp; Delivery</option>
+                <option value="Account Support">Account Support</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="field-error" id="subject-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Message <span class="required">*</span></label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Please describe your query in detail..."
+                required
+              ></textarea>
+              <span class="char-count"><span id="charCount">0</span> / 1000</span>
+              <span class="field-error" id="message-error"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span class="btn-text">Send Query</span>
+              <span class="btn-spinner" hidden>
+                <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <circle cx="12" cy="12" r="10" stroke-width="4" stroke-dasharray="60" stroke-dashoffset="20"/>
+                </svg>
+                Sending...
+              </span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <p>&copy; 2026 ShopEase. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | ShopEase</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #60a5fa 100%); min-height: 100vh; display: flex; flex-direction: column; }
+
+      .login-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 16px;
+      }
+
+      .login-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgba(0,0,0,.25);
+        width: 100%;
+        max-width: 440px;
+        padding: 48px 40px;
+      }
+
+      .login-logo {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .login-logo .logo-icon { font-size: 2.8rem; display: block; margin-bottom: 6px; }
+      .login-logo h1 { font-size: 1.6rem; font-weight: 800; color: #2563eb; margin: 0; }
+      .login-logo p  { font-size: .88rem; color: #64748b; margin: 4px 0 0; }
+
+      .login-card h2 { font-size: 1.25rem; font-weight: 700; color: #1e293b; margin-bottom: 24px; text-align: center; }
+
+      .demo-box {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin-bottom: 24px;
+        font-size: .85rem;
+        color: #1e40af;
+      }
+      .demo-box strong { display: block; margin-bottom: 4px; color: #1d4ed8; }
+      .demo-box code { background: #dbeafe; padding: 1px 6px; border-radius: 4px; font-size: .82rem; }
+
+      .login-card .form-group { margin-bottom: 18px; }
+      .login-card label { font-size: .9rem; font-weight: 600; margin-bottom: 6px; display: block; color: #1e293b; }
+      .login-card input { width: 100%; padding: 11px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: .95rem; outline: none; transition: border-color .2s, box-shadow .2s; }
+      .login-card input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+      .login-card input.is-invalid { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,38,.1); }
+
+      .password-wrap { position: relative; }
+      .toggle-pass { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 1rem; color: #94a3b8; padding: 0; }
+
+      .remember-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; font-size: .88rem; }
+      .remember-row label { display: flex; align-items: center; gap: 8px; color: #475569; cursor: pointer; font-weight: 400; }
+      .remember-row input[type="checkbox"] { accent-color: #2563eb; width: 15px; height: 15px; }
+      .forgot-link { color: #2563eb; text-decoration: none; font-weight: 600; }
+      .forgot-link:hover { text-decoration: underline; }
+
+      .btn-login {
+        width: 100%;
+        padding: 13px;
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background .2s, transform .15s, box-shadow .2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .btn-login:hover:not(:disabled) { background: #1d4ed8; box-shadow: 0 4px 12px rgba(37,99,235,.35); transform: translateY(-1px); }
+      .btn-login:disabled { opacity: .7; cursor: not-allowed; }
+
+      .login-spinner { display: none; align-items: center; gap: 8px; }
+      .login-spinner.show { display: flex; }
+      .login-text.hide { display: none; }
+
+      .spinner { width: 18px; height: 18px; animation: spin .8s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      .divider { text-align: center; color: #94a3b8; font-size: .82rem; margin: 20px 0; position: relative; }
+      .divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 42%; height: 1px; background: #e2e8f0; }
+      .divider::before { left: 0; }
+      .divider::after  { right: 0; }
+
+      .back-link { display: block; text-align: center; margin-top: 20px; font-size: .88rem; color: #64748b; text-decoration: none; transition: color .2s; }
+      .back-link:hover { color: #2563eb; }
+
+      .alert { display: none; align-items: flex-start; gap: 10px; padding: 13px 16px; border-radius: 8px; margin-bottom: 18px; font-size: .88rem; }
+      .alert.show { display: flex; }
+      .alert-error   { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+      .alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+
+      footer.footer { background: transparent; border: none; }
+      footer.footer .footer-container { color: rgba(255,255,255,.6); }
+      footer.footer .footer-links a  { color: rgba(255,255,255,.6); }
+      footer.footer .footer-links a:hover { color: #fff; }
+    </style>
+  </head>
+  <body>
+
+    <div class="login-wrapper">
+      <div class="login-card">
+
+        <!-- Logo -->
+        <div class="login-logo">
+          <span class="logo-icon">🛍️</span>
+          <h1>ShopEase</h1>
+          <p>Your one-stop online store</p>
+        </div>
+
+        <h2>Sign in to your account</h2>
+
+        <!-- Demo credentials hint -->
+        <div class="demo-box">
+          <strong>🧪 Demo Credentials</strong>
+          Email: <code>demo@shopease.com</code><br/>
+          Password: <code>demo123</code>
+        </div>
+
+        <!-- Error alert -->
+        <div class="alert alert-error" id="loginError" role="alert">
+          <span>⚠️</span>
+          <span id="loginErrorMsg">Invalid email or password.</span>
+        </div>
+        <!-- Success alert -->
+        <div class="alert alert-success" id="loginSuccess" role="alert">
+          <span>✅</span>
+          <span>Login successful! Redirecting…</span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" name="email" placeholder="demo@shopease.com" autocomplete="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" name="password" placeholder="••••••••" autocomplete="current-password" required />
+              <button type="button" class="toggle-pass" onclick="togglePass()" aria-label="Show/hide password" title="Toggle visibility">👁️</button>
+            </div>
+          </div>
+
+          <div class="remember-row">
+            <label><input type="checkbox" id="remember" /> Remember me</label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-login" id="loginBtn">
+            <span class="login-text" id="loginText">Sign In</span>
+            <span class="login-spinner" id="loginSpinner">
+              <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <circle cx="12" cy="12" r="10" stroke-width="4" stroke-dasharray="60" stroke-dashoffset="20"/>
+              </svg>
+              Signing in…
+            </span>
+          </button>
+        </form>
+
+        <a href="home.html" class="back-link">← Back to ShopEase</a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <p>&copy; 2026 ShopEase. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // If already logged in, skip to home
+      fetch('/api/auth/status').then(r => r.json()).then(d => {
+        if (d.loggedIn) window.location.href = 'home.html';
+      });
+
+      function togglePass() {
+        const p = document.getElementById('loginPassword');
+        p.type = p.type === 'password' ? 'text' : 'password';
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const email    = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const errBox   = document.getElementById('loginError');
+        const okBox    = document.getElementById('loginSuccess');
+        const btn      = document.getElementById('loginBtn');
+        const text     = document.getElementById('loginText');
+        const spinner  = document.getElementById('loginSpinner');
+
+        errBox.classList.remove('show');
+        okBox.classList.remove('show');
+
+        if (!email || !password) {
+          document.getElementById('loginErrorMsg').textContent = 'Please enter your email and password.';
+          errBox.classList.add('show');
+          return;
+        }
+
+        btn.disabled = true;
+        text.classList.add('hide');
+        spinner.classList.add('show');
+
+        try {
+          const res  = await fetch('/api/login', {
+            method:  'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body:    JSON.stringify({ email, password }),
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            okBox.classList.add('show');
+            setTimeout(() => { window.location.href = 'home.html'; }, 800);
+          } else {
+            document.getElementById('loginErrorMsg').textContent = data.message || 'Invalid email or password.';
+            errBox.classList.add('show');
+            document.getElementById('loginEmail').classList.add('is-invalid');
+            document.getElementById('loginPassword').classList.add('is-invalid');
+            btn.disabled = false;
+            text.classList.remove('hide');
+            spinner.classList.remove('show');
+          }
+        } catch (_) {
+          document.getElementById('loginErrorMsg').textContent = 'Network error. Please try again.';
+          errBox.classList.add('show');
+          btn.disabled = false;
+          text.classList.remove('hide');
+          spinner.classList.remove('show');
+        }
+      });
+
+      // Clear invalid state on input
+      ['loginEmail','loginPassword'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          document.getElementById(id).classList.remove('is-invalid');
+        });
+      });
+    </script>
+  </body>
+</html>

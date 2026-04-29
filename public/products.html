@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products | ShopEase</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* ── Products-page specific styles ── */
+      .page-hero { background: linear-gradient(135deg, #1e3a8a, #2563eb); padding: 56px 24px; text-align: center; color: #fff; }
+      .page-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 8px; }
+      .page-hero p  { opacity: .85; font-size: 1rem; }
+
+      .shop-layout { display: grid; grid-template-columns: 240px 1fr; gap: 32px; max-width: 1200px; margin: 48px auto; padding: 0 24px; align-items: start; }
+      @media(max-width:800px){ .shop-layout{ grid-template-columns:1fr; } }
+
+      /* Sidebar */
+      .sidebar { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+      .sidebar h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: #94a3b8; font-weight: 700; margin-bottom: 12px; }
+      .filter-group { margin-bottom: 24px; }
+      .filter-group label { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: #475569; cursor: pointer; padding: 4px 0; }
+      .filter-group label input { accent-color: #2563eb; width: 15px; height: 15px; }
+      .price-range { width: 100%; accent-color: #2563eb; margin-top: 6px; }
+      .price-label { display: flex; justify-content: space-between; font-size: .82rem; color: #64748b; margin-top: 4px; }
+      .btn-filter { width: 100%; padding: 10px; background: #2563eb; color: #fff; border: none; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: .9rem; transition: background .2s; }
+      .btn-filter:hover { background: #1d4ed8; }
+
+      /* Toolbar */
+      .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+      .toolbar p { font-size: .9rem; color: #64748b; }
+      .toolbar select { padding: 8px 14px; border: 1.5px solid #e2e8f0; border-radius: 7px; font-size: .9rem; color: #1e293b; outline: none; cursor: pointer; }
+
+      /* Product grid */
+      .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 24px; }
+      .p-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; transition: transform .2s, box-shadow .2s; position: relative; }
+      .p-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(0,0,0,.1); }
+      .badge { position: absolute; top: 12px; left: 12px; background: #ef4444; color: #fff; font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 100px; }
+      .badge-new { background: #16a34a; }
+      .p-img { width: 100%; height: 190px; background: #eff6ff; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+      .p-body { padding: 16px; }
+      .p-cat  { font-size: .75rem; color: #2563eb; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
+      .p-body h4 { font-size: .95rem; font-weight: 700; color: #1e293b; margin-bottom: 6px; line-height: 1.4; }
+      .p-rating { font-size: .8rem; color: #f59e0b; margin-bottom: 8px; }
+      .p-rating span { color: #94a3b8; margin-left: 4px; }
+      .p-price { font-size: 1.1rem; font-weight: 800; color: #2563eb; }
+      .p-old   { font-size: .82rem; color: #94a3b8; text-decoration: line-through; margin-left: 6px; font-weight: 400; }
+      .btn-add { display: block; width: 100%; margin-top: 12px; padding: 9px; background: #2563eb; color: #fff; border: none; border-radius: 7px; font-weight: 600; font-size: .88rem; cursor: pointer; text-align: center; text-decoration: none; transition: background .2s; }
+      .btn-add:hover { background: #1d4ed8; }
+
+      /* Pagination */
+      .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 40px; flex-wrap: wrap; }
+      .page-btn { width: 38px; height: 38px; border: 1.5px solid #e2e8f0; border-radius: 7px; background: #fff; color: #1e293b; font-weight: 600; font-size: .9rem; cursor: pointer; transition: all .2s; display: flex; align-items: center; justify-content: center; }
+      .page-btn.active, .page-btn:hover { background: #2563eb; color: #fff; border-color: #2563eb; }
+    </style>
+  </head>
+  <body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <span class="logo-icon">🛍️</span>
+          <span class="logo-text">ShopEase</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html" class="active">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="index.html">Contact</a></li>
+        </ul>
+        <div id="navAuth"></div>
+      </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <h1>Our Products</h1>
+      <p>Browse our curated collection of top-quality items.</p>
+    </section>
+
+    <main class="shop-layout">
+
+      <!-- Sidebar Filters -->
+      <aside class="sidebar">
+        <div class="filter-group">
+          <h3>Category</h3>
+          <label><input type="checkbox" checked /> All</label>
+          <label><input type="checkbox" /> Electronics</label>
+          <label><input type="checkbox" /> Fashion</label>
+          <label><input type="checkbox" /> Home &amp; Living</label>
+          <label><input type="checkbox" /> Sports</label>
+          <label><input type="checkbox" /> Books</label>
+        </div>
+        <div class="filter-group">
+          <h3>Price Range</h3>
+          <input type="range" class="price-range" min="0" max="500" value="300" id="priceRange" oninput="document.getElementById('priceVal').textContent='$'+this.value" />
+          <div class="price-label"><span>$0</span><span id="priceVal">$300</span></div>
+        </div>
+        <div class="filter-group">
+          <h3>Rating</h3>
+          <label><input type="checkbox" /> ★★★★★ (5 stars)</label>
+          <label><input type="checkbox" checked /> ★★★★☆ & up</label>
+          <label><input type="checkbox" /> ★★★☆☆ & up</label>
+        </div>
+        <button class="btn-filter">Apply Filters</button>
+      </aside>
+
+      <!-- Product Listing -->
+      <div>
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <p>Showing <strong>12</strong> of <strong>48</strong> products</p>
+          <select>
+            <option>Sort: Featured</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest First</option>
+            <option>Best Rating</option>
+          </select>
+        </div>
+
+        <!-- Grid -->
+        <div class="products-grid">
+
+          <div class="p-card">
+            <span class="badge">-31%</span>
+            <div class="p-img">🎧</div>
+            <div class="p-body">
+              <p class="p-cat">Electronics</p>
+              <h4>Wireless Noise-Cancelling Headphones</h4>
+              <div class="p-rating">★★★★★ <span>(284)</span></div>
+              <div><span class="p-price">$89.99</span><span class="p-old">$129.99</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <span class="badge badge-new">NEW</span>
+            <div class="p-img">⌚</div>
+            <div class="p-body">
+              <p class="p-cat">Electronics</p>
+              <h4>Smart Fitness Watch Pro</h4>
+              <div class="p-rating">★★★★☆ <span>(136)</span></div>
+              <div><span class="p-price">$119.00</span><span class="p-old">$179.00</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-img">💻</div>
+            <div class="p-body">
+              <p class="p-cat">Accessories</p>
+              <h4>Ultra-Slim Aluminium Laptop Stand</h4>
+              <div class="p-rating">★★★★★ <span>(512)</span></div>
+              <div><span class="p-price">$34.99</span><span class="p-old">$49.99</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <span class="badge">-29%</span>
+            <div class="p-img">🎒</div>
+            <div class="p-body">
+              <p class="p-cat">Fashion</p>
+              <h4>Premium Anti-Theft Travel Backpack</h4>
+              <div class="p-rating">★★★★☆ <span>(97)</span></div>
+              <div><span class="p-price">$59.99</span><span class="p-old">$85.00</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-img">📷</div>
+            <div class="p-body">
+              <p class="p-cat">Electronics</p>
+              <h4>Portable Instant Camera</h4>
+              <div class="p-rating">★★★★★ <span>(209)</span></div>
+              <div><span class="p-price">$74.00</span><span class="p-old">$99.00</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <span class="badge badge-new">NEW</span>
+            <div class="p-img">🪑</div>
+            <div class="p-body">
+              <p class="p-cat">Home &amp; Living</p>
+              <h4>Ergonomic Office Chair</h4>
+              <div class="p-rating">★★★★☆ <span>(63)</span></div>
+              <div><span class="p-price">$199.00</span><span class="p-old">$279.00</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-img">🏋️</div>
+            <div class="p-body">
+              <p class="p-cat">Sports</p>
+              <h4>Adjustable Dumbbell Set (5–25 kg)</h4>
+              <div class="p-rating">★★★★★ <span>(341)</span></div>
+              <div><span class="p-price">$149.99</span><span class="p-old">$219.99</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <span class="badge">-40%</span>
+            <div class="p-img">📚</div>
+            <div class="p-body">
+              <p class="p-cat">Books</p>
+              <h4>Bestseller Bundle (5 Books)</h4>
+              <div class="p-rating">★★★★★ <span>(188)</span></div>
+              <div><span class="p-price">$29.99</span><span class="p-old">$49.99</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-img">🕶️</div>
+            <div class="p-body">
+              <p class="p-cat">Fashion</p>
+              <h4>UV-Protected Polarised Sunglasses</h4>
+              <div class="p-rating">★★★★☆ <span>(77)</span></div>
+              <div><span class="p-price">$24.99</span><span class="p-old">$39.99</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <span class="badge badge-new">NEW</span>
+            <div class="p-img">🔋</div>
+            <div class="p-body">
+              <p class="p-cat">Electronics</p>
+              <h4>20,000 mAh Power Bank</h4>
+              <div class="p-rating">★★★★★ <span>(450)</span></div>
+              <div><span class="p-price">$39.99</span><span class="p-old">$59.99</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-img">🍳</div>
+            <div class="p-body">
+              <p class="p-cat">Home &amp; Living</p>
+              <h4>Non-Stick Ceramic Cookware Set</h4>
+              <div class="p-rating">★★★★☆ <span>(122)</span></div>
+              <div><span class="p-price">$89.00</span><span class="p-old">$130.00</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <span class="badge">-25%</span>
+            <div class="p-img">🎮</div>
+            <div class="p-body">
+              <p class="p-cat">Electronics</p>
+              <h4>Wireless Gaming Controller</h4>
+              <div class="p-rating">★★★★★ <span>(317)</span></div>
+              <div><span class="p-price">$44.99</span><span class="p-old">$59.99</span></div>
+              <a href="#" class="btn-add">Add to Cart</a>
+            </div>
+          </div>
+
+        </div><!-- /products-grid -->
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">4</button>
+          <button class="page-btn">›</button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <p>&copy; 2026 ShopEase. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="index.html">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

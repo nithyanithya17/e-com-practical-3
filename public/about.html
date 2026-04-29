@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | ShopEase</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* ── About-page specific styles ── */
+      .page-hero { background: linear-gradient(135deg, #1e3a8a, #2563eb); padding: 72px 24px; text-align: center; color: #fff; }
+      .page-hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; margin-bottom: 10px; }
+      .page-hero p  { opacity: .85; font-size: 1.05rem; max-width: 520px; margin: 0 auto; }
+
+      .section { padding: 72px 24px; }
+      .section-inner { max-width: 1100px; margin: 0 auto; }
+      .section-header { text-align: center; margin-bottom: 48px; }
+      .section-header h2 { font-size: 2rem; font-weight: 800; color: #1e293b; }
+      .section-header p  { color: #64748b; margin-top: 8px; }
+
+      /* Mission */
+      .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+      @media(max-width:720px){ .mission-grid{ grid-template-columns:1fr; } }
+      .mission-text h2 { font-size: 1.8rem; font-weight: 800; color: #1e293b; margin-bottom: 16px; }
+      .mission-text p  { color: #475569; line-height: 1.8; margin-bottom: 14px; }
+      .mission-visual { background: linear-gradient(135deg, #eff6ff, #dbeafe); border-radius: 16px; height: 320px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 5rem; gap: 16px; }
+      .mission-visual span { font-size: 1rem; font-weight: 700; color: #2563eb; }
+
+      /* Stats */
+      .stats-band { background: #2563eb; color: #fff; padding: 56px 24px; }
+      .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; text-align: center; }
+      .stat-item h3 { font-size: 2.4rem; font-weight: 800; margin-bottom: 4px; }
+      .stat-item p  { opacity: .8; font-size: .95rem; }
+
+      /* Values */
+      .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+      .value-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 28px 24px; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+      .value-icon { font-size: 2rem; margin-bottom: 14px; }
+      .value-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: #1e293b; }
+      .value-card p  { font-size: .9rem; color: #64748b; line-height: 1.65; }
+
+      /* Team */
+      .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+      .team-card { text-align: center; }
+      .team-avatar { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; }
+      .avatar-blue   { background: #dbeafe; }
+      .avatar-green  { background: #dcfce7; }
+      .avatar-purple { background: #ede9fe; }
+      .avatar-yellow { background: #fef9c3; }
+      .team-card h4 { font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+      .team-card .role { font-size: .85rem; color: #2563eb; font-weight: 600; margin-bottom: 8px; }
+      .team-card p { font-size: .85rem; color: #64748b; line-height: 1.6; }
+
+      /* Timeline */
+      .timeline { max-width: 700px; margin: 0 auto; position: relative; }
+      .timeline::before { content: ''; position: absolute; left: 28px; top: 0; bottom: 0; width: 2px; background: #e2e8f0; }
+      .tl-item { display: flex; gap: 24px; margin-bottom: 32px; position: relative; }
+      .tl-dot  { width: 56px; height: 56px; border-radius: 50%; background: #eff6ff; border: 2px solid #2563eb; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; flex-shrink: 0; z-index: 1; }
+      .tl-body h4 { font-size: .95rem; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+      .tl-body .year { font-size: .8rem; font-weight: 700; color: #2563eb; margin-bottom: 4px; }
+      .tl-body p { font-size: .88rem; color: #64748b; line-height: 1.6; }
+
+      /* CTA */
+      .cta-section { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; text-align: center; padding: 72px 24px; }
+      .cta-section h2 { font-size: 2rem; font-weight: 800; margin-bottom: 12px; }
+      .cta-section p  { opacity: .85; margin-bottom: 32px; font-size: 1.05rem; }
+      .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+      .btn-white   { background: #fff; color: #2563eb; padding: 13px 30px; border-radius: 8px; font-weight: 700; text-decoration: none; transition: box-shadow .2s; }
+      .btn-white:hover { box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+      .btn-outline-w { border: 2px solid rgba(255,255,255,.8); color: #fff; padding: 11px 28px; border-radius: 8px; font-weight: 700; text-decoration: none; transition: background .2s; }
+      .btn-outline-w:hover { background: rgba(255,255,255,.12); }
+    </style>
+  </head>
+  <body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <span class="logo-icon">🛍️</span>
+          <span class="logo-text">ShopEase</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="home.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="index.html">Contact</a></li>
+        </ul>
+        <div id="navAuth"></div>
+      </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <h1>About ShopEase</h1>
+      <p>We started with a simple idea — make online shopping feel effortless, honest, and enjoyable for everyone.</p>
+    </section>
+
+    <!-- Mission -->
+    <section class="section" style="background:#fff;">
+      <div class="section-inner">
+        <div class="mission-grid">
+          <div class="mission-text">
+            <h2>Our Mission</h2>
+            <p>At ShopEase, we believe that great products should be accessible to everyone. Since our founding in 2018, we've been building a platform where customers can discover high-quality items at fair prices, backed by transparent service they can actually trust.</p>
+            <p>We partner only with verified suppliers, rigorously test every product category, and put our customers at the heart of every decision we make — from the checkout experience to the returns process.</p>
+            <p>Our goal is simple: <strong>be the store you'd recommend to a friend.</strong></p>
+          </div>
+          <div class="mission-visual">
+            🛍️
+            <span>Trusted by 500,000+ shoppers worldwide</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-band">
+      <div class="stats-grid">
+        <div class="stat-item"><h3>500K+</h3><p>Happy Customers</p></div>
+        <div class="stat-item"><h3>12,000+</h3><p>Products Listed</p></div>
+        <div class="stat-item"><h3>98%</h3><p>Satisfaction Rate</p></div>
+        <div class="stat-item"><h3>35+</h3><p>Countries Delivered</p></div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section" style="background:#f8fafc;">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2>What We Stand For</h2>
+          <p>Our core values guide everything we build and every decision we make.</p>
+        </div>
+        <div class="values-grid">
+          <div class="value-card"><div class="value-icon">🤝</div><h3>Integrity</h3><p>Honest pricing, real reviews, and no hidden fees. What you see is exactly what you get.</p></div>
+          <div class="value-card"><div class="value-icon">🌱</div><h3>Sustainability</h3><p>We prioritise eco-conscious suppliers and carbon-offset shipping on all orders.</p></div>
+          <div class="value-card"><div class="value-icon">💡</div><h3>Innovation</h3><p>Constantly improving our platform with new features, faster delivery, and smarter recommendations.</p></div>
+          <div class="value-card"><div class="value-icon">❤️</div><h3>Customer First</h3><p>Every policy, feature, and update starts with a single question: does this make life better for our customers?</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story Timeline -->
+    <section class="section" style="background:#fff;">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2>Our Story</h2>
+          <p>From a small idea to a global marketplace.</p>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">🌱</div>
+            <div class="tl-body">
+              <p class="year">2018</p>
+              <h4>The Beginning</h4>
+              <p>ShopEase launched as a small electronics store with just 50 products and a team of 3, operated from a home garage.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">📦</div>
+            <div class="tl-body">
+              <p class="year">2019</p>
+              <h4>First Warehouse</h4>
+              <p>Moved into our first fulfilment centre, expanded to 500 products and launched same-day delivery in New York.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🌍</div>
+            <div class="tl-body">
+              <p class="year">2021</p>
+              <h4>Going Global</h4>
+              <p>Launched international shipping to 20 countries and onboarded 1,000+ verified third-party sellers onto the platform.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🏆</div>
+            <div class="tl-body">
+              <p class="year">2023</p>
+              <h4>Industry Recognition</h4>
+              <p>Named "Best E-Commerce Platform" by TechRetail Magazine and surpassed 250,000 active customers.</p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🚀</div>
+            <div class="tl-body">
+              <p class="year">2026</p>
+              <h4>Today</h4>
+              <p>500,000+ customers, 12,000+ products, delivering to 35 countries — and still growing with the same passion as day one.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section" style="background:#f8fafc;">
+      <div class="section-inner">
+        <div class="section-header">
+          <h2>Meet the Team</h2>
+          <p>The people behind ShopEase are just as passionate about shopping as you are.</p>
+        </div>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar avatar-blue">👨‍💼</div>
+            <h4>Alex Carter</h4>
+            <p class="role">CEO &amp; Co-Founder</p>
+            <p>Visionary leader with 15 years in e-commerce. Passionate about making retail fair and accessible for all.</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar avatar-green">👩‍💻</div>
+            <h4>Priya Nair</h4>
+            <p class="role">CTO</p>
+            <p>Full-stack engineer and platform architect. Leads our tech team to build faster, smarter shopping experiences.</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar avatar-purple">👩‍🎨</div>
+            <h4>Maria Santos</h4>
+            <p class="role">Head of Design</p>
+            <p>UX specialist obsessed with clean interfaces and delightful micro-interactions that make browsing a joy.</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar avatar-yellow">👨‍📦</div>
+            <h4>David Kim</h4>
+            <p class="role">Head of Operations</p>
+            <p>Logistics expert who ensures every order arrives on time, every time — no matter where in the world you are.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <h2>Ready to Start Shopping?</h2>
+      <p>Join 500,000+ happy customers and discover why ShopEase is the smarter way to shop.</p>
+      <div class="cta-btns">
+        <a href="products.html" class="btn-white">Browse Products</a>
+        <a href="index.html" class="btn-outline-w">Contact Us</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <p>&copy; 2026 ShopEase. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="index.html">Contact</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="auth.js"></script>
+  </body>
+</html>
